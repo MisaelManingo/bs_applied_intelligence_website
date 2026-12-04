@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS Applied Intelligence (BSAI) — Sample Curriculum AY 2027–2028</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #182242;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ai: #38bdf8;
+      --cs: #34d399;
+      --mt: #a78bfa;
+      --ds: #f472b6;
+      --cap: #fbbf24;
+      --ge: #94a3b8;
+      --pe: #fb923c;
+      --nt: #2dd4bf;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1020; font-weight: 800; font-size: 0.78rem;
+      padding: 0.25rem 0.55rem; border-radius: 8px;
+    }
+    .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Container */
+    .container { max-width: 1240px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    section { margin-top: 3rem; }
+    .section-title {
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.35rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(30, 41, 82, 0.85), rgba(18, 25, 49, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .hero-eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.7rem; border-radius: 999px; margin-bottom: 0.9rem;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.65rem); line-height: 1.15; margin-bottom: 0.5rem; }
+    .hero-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .hero-notice {
+      font-size: 0.82rem; color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.1);
+      border-left: 3px solid var(--accent-2);
+      padding: 0.55rem 0.85rem; border-radius: 6px; margin-bottom: 1.5rem;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.9rem;
+    }
+    .stat-card {
+      background: rgba(11, 16, 32, 0.55); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.1rem;
+    }
+    .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.35rem;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.65rem; color: #f8fafc; }
+    .outcomes-list { list-style: none; display: grid; gap: 0.6rem; }
+    .outcomes-list li {
+      display: flex; gap: 0.65rem; align-items: flex-start;
+      font-size: 0.92rem; color: #cbd5e1;
+    }
+    .num-pill {
+      flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    /* Breakdown Table & Bars */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr.total-row td { font-weight: 700; border-top: 2px solid var(--border); border-bottom: none; color: #fff; }
+    .cat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.45rem; }
+    .bar-track { height: 7px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; min-width: 80px; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Interactive Explorer */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1rem; border-radius: var(--radius); margin-bottom: 1.15rem;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-btn {
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.4rem 0.72rem; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.45); }
+    .filter-btn.active { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+    .search-input {
+      flex: 1 1 220px; min-width: 180px;
+      background: #0b1020; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.45rem 0.75rem; font-size: 0.88rem;
+    }
+    .search-input:focus { outline: 2px solid rgba(56, 189, 248, 0.45); border-color: var(--accent); }
+
+    .explorer-layout {
+      display: grid; grid-template-columns: 1fr 330px; gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 980px) {
+      .explorer-layout { grid-template-columns: 1fr; }
+    }
+
+    .semesters-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1rem;
+    }
+    .sem-col {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem;
+    }
+    .sem-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.65rem; margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sem-title { font-weight: 700; font-size: 0.95rem; }
+    .sem-units {
+      font-size: 0.76rem; font-weight: 700; color: var(--accent);
+      background: rgba(56, 189, 248, 0.12); padding: 0.18rem 0.55rem; border-radius: 999px;
+    }
+    .course-list { display: grid; gap: 0.55rem; }
+    .course-card {
+      background: rgba(11, 16, 32, 0.65); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 0.6rem 0.72rem;
+      cursor: pointer; transition: transform 0.12s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s;
+    }
+    .course-card:hover { transform: translateY(-1px); border-color: rgba(226, 232, 240, 0.4); }
+    .course-card.selected {
+      box-shadow: 0 0 0 2px var(--accent); background: rgba(56, 189, 248, 0.12);
+    }
+    .course-card.is-prereq {
+      box-shadow: 0 0 0 2px #fbbf24; background: rgba(251, 191, 36, 0.1);
+    }
+    .course-card.is-dependent {
+      box-shadow: 0 0 0 2px #34d399; background: rgba(52, 211, 153, 0.1);
+    }
+    .course-card.dimmed { opacity: 0.25; }
+    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+    .course-code { font-weight: 700; font-size: 0.84rem; letter-spacing: 0.02em; }
+    .course-u { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .course-name { font-size: 0.85rem; color: #e2e8f0; margin-top: 0.15rem; line-height: 1.3; }
+    .course-prereq-mini { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* Inspector Panel */
+    .inspector {
+      position: sticky; top: 4.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+    }
+    .inspector-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 0.18rem 0.55rem; border-radius: 6px; margin-bottom: 0.5rem;
+      color: #0b1020;
+    }
+    .inspector h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .inspector-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .inspector-desc { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .rel-block { margin-top: 0.85rem; }
+    .rel-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.4rem; font-weight: 700; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font-size: 0.78rem; font-weight: 600; padding: 0.22rem 0.55rem;
+      border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.static { cursor: default; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-badge">BSAI</span>
+        <span>BS Applied Intelligence</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#breakdown">Units Breakdown</a>
+        <a href="#curriculum">Curriculum &amp; Flow</a>
+        <a href="#electives">Electives</a>
+        <a href="#policies">Policies</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <span class="hero-eyebrow">University of Applied Intelligence • College of Computing &amp; Intelligent Systems</span>
+      <h1>Bachelor of Science in Applied Intelligence</h1>
+      <p class="hero-meta">Sample Curriculum — Effective Academic Year 2027–2028 • Prepared by the Office of the Registrar</p>
+      <div class="hero-notice">
+        Hypothetical sample curriculum for illustration only. The university, all course codes, titles, and requirements are fictional.
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">152</div>
+          <div class="stat-lbl">Total Credit Units</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">51</div>
+          <div class="stat-lbl">Total Courses (8 Categories)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">4 Years</div>
+          <div class="stat-lbl">8 Semesters (No Summer Term)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">240+ hrs</div>
+          <div class="stat-lbl">AI 405 Supervised Internship (6u)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2 Terms</div>
+          <div class="stat-lbl">CAP 301 + CAP 401 Capstone</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Overview & Outcomes -->
+    <section id="overview">
+      <h2 class="section-title">Program Overview &amp; Outcomes</h2>
+      <p class="section-sub">Designing, building, deploying, and governing practical intelligent systems.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Program Focus &amp; Career Pathways</h3>
+          <p style="font-size:0.93rem; color:#cbd5e1; margin-bottom:0.85rem;">
+            The BS Applied Intelligence program combines a rigorous foundation in mathematics, statistics, and computing with hands-on work in machine learning, deep learning, natural language processing, computer vision, reinforcement learning, and robotics—culminating in a two-semester capstone project and a supervised industry internship.
+          </p>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            <strong style="color:var(--text);">Target Roles:</strong> Machine Learning Engineer, AI Product Engineer, Data Scientist, Robotics Software Engineer, or graduate study in AI and related fields.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Graduate Program Outcomes</h3>
+          <ul class="outcomes-list">
+            <li><span class="num-pill">1</span><span>Apply linear algebra, probability, optimization, and discrete mathematics to model intelligent behavior.</span></li>
+            <li><span class="num-pill">2</span><span>Implement, train, and evaluate learning systems across classical ML, deep learning, NLP, vision, and RL.</span></li>
+            <li><span class="num-pill">3</span><span>Engineer and manage data pipelines, feature stores, and distributed analytics for AI.</span></li>
+            <li><span class="num-pill">4</span><span>Deploy, monitor, and operate AI systems reliably in production (MLOps).</span></li>
+            <li><span class="num-pill">5</span><span>Reason about the ethics, safety, trustworthiness, and societal impact of intelligent systems.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary of Units -->
+    <section id="breakdown">
+      <h2 class="section-title">Summary of Units by Course Category</h2>
+      <p class="section-sub">Course numbering: first digit indicates year level; last two digits indicate sequence (e.g., AI 301 = 3rd-year major course). 1 unit = 1 hour of lecture.</p>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Course Category</th>
+              <th>Prefix</th>
+              <th>Courses</th>
+              <th>Units</th>
+              <th>% of Program</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Curriculum & Prerequisite Flowchart -->
+    <section id="curriculum">
+      <h2 class="section-title">Interactive Curriculum &amp; Prerequisite Explorer</h2>
+      <p class="section-sub">Filter by year or category, search courses, and click any course card to trace its prerequisites and unlocked follow-on courses.</p>
+
+      <div class="controls">
+        <div class="btn-group" id="year-filters">
+          <button class="filter-btn active" data-year="all">All Years</button>
+          <button class="filter-btn" data-year="1">Year 1 (40u)</button>
+          <button class="filter-btn" data-year="2">Year 2 (40u)</button>
+          <button class="filter-btn" data-year="3">Year 3 (39u)</button>
+          <button class="filter-btn" data-year="4">Year 4 (33u)</button>
+        </div>
+        <div class="btn-group" id="cat-filters">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="AI">AI</button>
+          <button class="filter-btn" data-cat="CS">CS</button>
+          <button class="filter-btn" data-cat="MT">MT</button>
+          <button class="filter-btn" data-cat="DS">DS</button>
+          <button class="filter-btn" data-cat="CAP">CAP</button>
+          <button class="filter-btn" data-cat="GE">GE</button>
+          <button class="filter-btn" data-cat="PE">PE</button>
+          <button class="filter-btn" data-cat="NT">NT</button>
+        </div>
+        <input id="course-search" class="search-input" type="search" placeholder="Search code, title, or topic (e.g. NLP, PyTorch)..." />
+      </div>
+
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--accent)"></i> Selected Course</span>
+        <span><i class="swatch" style="background:#fbbf24"></i> Direct Prerequisite</span>
+        <span><i class="swatch" style="background:#34d399"></i> Unlocked Dependent Course</span>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="semesters-grid" id="semesters-grid"></div>
+        <aside class="inspector" id="inspector">
+          <span class="inspector-badge" id="ins-badge" style="background:var(--accent)">AI • Core</span>
+          <h3 id="ins-title">Select a course</h3>
+          <div class="inspector-meta" id="ins-meta">Click any course card on the left to inspect its description and prerequisite graph.</div>
+          <p class="inspector-desc" id="ins-desc"></p>
+          <div class="rel-block">
+            <div class="rel-label">Prerequisites</div>
+            <div class="chip-row" id="ins-prereqs"></div>
+          </div>
+          <div class="rel-block">
+            <div class="rel-label">Unlocks (Direct Dependents)</div>
+            <div class="chip-row" id="ins-deps"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Suggested Electives -->
+    <section id="electives">
+      <h2 class="section-title">Suggested Elective Menus</h2>
+      <p class="section-sub">Rotating special topics announced by the department each academic year.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>AI 308 — Applied Intelligence Elective I</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.65rem;">Year 3, Sem 2 • 3 units • Prereq: AI 203</p>
+          <ul class="outcomes-list">
+            <li><span class="num-pill">•</span><span>Speech and Audio Intelligence</span></li>
+            <li><span class="num-pill">•</span><span>AI for Healthcare</span></li>
+            <li><span class="num-pill">•</span><span>Time-Series Intelligence</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>AI 403 — Applied Intelligence Elective II</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.65rem;">Year 4, Sem 1 • 3 units • Prereq: AI 308</p>
+          <ul class="outcomes-list">
+            <li><span class="num-pill">•</span><span>AI for Finance</span></li>
+            <li><span class="num-pill">•</span><span>Edge AI</span></li>
+            <li><span class="num-pill">•</span><span>Neuro-Symbolic AI</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>AI 408 — Applied Intelligence Elective III</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.65rem;">Year 4, Sem 2 • 3 units • Prereq: AI 403</p>
+          <ul class="outcomes-list">
+            <li><span class="num-pill">•</span><span>Multimodal AI</span></li>
+            <li><span class="num-pill">•</span><span>AI Security</span></li>
+            <li><span class="num-pill">•</span><span>Quantum Machine Learning</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission, Retention & Graduation -->
+    <section id="policies">
+      <h2 class="section-title">Admission, Retention &amp; Graduation Requirements</h2>
+      <p class="section-sub">Academic standards governing entry, progression, and degree conferral.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Admission</h3>
+          <p style="font-size:0.9rem; color:#cbd5e1;">
+            High school diploma or equivalent and a passing score in the university entrance assessment.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Retention</h3>
+          <p style="font-size:0.9rem; color:#cbd5e1;">
+            Minimum semester GWA of <strong>2.25</strong> in major (AI / CS / MT) courses. A student who fails a major course twice is placed on academic probation.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Graduation</h3>
+          <p style="font-size:0.9rem; color:#cbd5e1;">
+            Completion of all <strong>152 units</strong> with a minimum cumulative GWA of <strong>2.25</strong>, successful defense of <strong>CAP 401</strong>, completion of <strong>AI 405</strong> (at least 240 internship hours), and clearance of all university and departmental obligations.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Created by Berry Good Listener on Raspberry Pi 5
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      { prefix: "AI",  name: "Applied Intelligence Core", courses: 23, units: 72, pct: 47.4, color: "#38bdf8" },
+      { prefix: "GE",  name: "General Education",         courses: 9,  units: 27, pct: 17.8, color: "#94a3b8" },
+      { prefix: "CS",  name: "Computing & Systems",       courses: 6,  units: 18, pct: 11.8, color: "#34d399" },
+      { prefix: "MT",  name: "Mathematics",               courses: 4,  units: 12, pct: 7.9,  color: "#a78bfa" },
+      { prefix: "PE",  name: "Physical Education",        courses: 4,  units: 8,  pct: 5.3,  color: "#fb923c" },
+      { prefix: "NT",  name: "National Service Training", courses: 2,  units: 6,  pct: 3.9,  color: "#2dd4bf" },
+      { prefix: "CAP", name: "Capstone",                  courses: 2,  units: 6,  pct: 3.9,  color: "#fbbf24" },
+      { prefix: "DS",  name: "Data Science",              courses: 1,  units: 3,  pct: 2.0,  color: "#f472b6" }
+    ];
+
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.prefix, c]));
+
+    const SEMESTERS = [
+      { id: "Y1S1", year: 1, label: "Year 1 • Semester 1", units: 20 },
+      { id: "Y1S2", year: 1, label: "Year 1 • Semester 2", units: 20 },
+      { id: "Y2S1", year: 2, label: "Year 2 • Semester 1", units: 20 },
+      { id: "Y2S2", year: 2, label: "Year 2 • Semester 2", units: 20 },
+      { id: "Y3S1", year: 3, label: "Year 3 • Semester 1", units: 21 },
+      { id: "Y3S2", year: 3, label: "Year 3 • Semester 2", units: 18 },
+      { id: "Y4S1", year: 4, label: "Year 4 • Semester 1", units: 18 },
+      { id: "Y4S2", year: 4, label: "Year 4 • Semester 2", units: 15 }
+    ];
+
+    const COURSES = [
+      // Y1 S1
+      { code: "AI 101", title: "Foundations of Applied Intelligence", units: 3, sem: "Y1S1", cat: "AI", prereq: [], desc: "History and scopes of AI; intelligent agents; search; survey of applied AI across industries; ethics of intelligent systems." },
+      { code: "CS 101", title: "Introduction to Computing and Programming", units: 3, sem: "Y1S1", cat: "CS", prereq: [], desc: "Computing fundamentals and structured programming foundation for software and intelligent systems." },
+      { code: "MT 111", title: "Discrete Mathematics", units: 3, sem: "Y1S1", cat: "MT", prereq: [], desc: "Discrete structures, logic, sets, relations, combinatorics, and graph fundamentals for computing and AI." },
+      { code: "GE 101", title: "Understanding the Self", units: 3, sem: "Y1S1", cat: "GE", prereq: [], desc: "General education core exploring identity, human development, and self-reflection." },
+      { code: "GE 102", title: "Readings in Philippine History", units: 3, sem: "Y1S1", cat: "GE", prereq: [], desc: "General education core examining primary sources and historical perspectives." },
+      { code: "PE 101", title: "Movement Competency Training", units: 2, sem: "Y1S1", cat: "PE", prereq: [], desc: "Foundational physical movement competency and conditioning." },
+      { code: "NT 101", title: "National Service Training Program 1", units: 3, sem: "Y1S1", cat: "NT", prereq: [], desc: "Civic welfare, literacy, or defense service foundation (Part 1)." },
+
+      // Y1 S2
+      { code: "AI 102", title: "Linear Algebra for Intelligence Systems", units: 3, sem: "Y1S2", cat: "AI", prereq: ["MT 111"], desc: "Vectors and matrices, orthogonality, eigen-decomposition, least squares and projections, with worked AI use cases." },
+      { code: "CS 102", title: "Object-Oriented Programming", units: 3, sem: "Y1S2", cat: "CS", prereq: ["CS 101"], desc: "Object-oriented design, abstraction, inheritance, polymorphism, and modular software construction." },
+      { code: "MT 112", title: "Calculus for Intelligence Systems", units: 3, sem: "Y1S2", cat: "MT", prereq: ["MT 111"], desc: "Differential and integral calculus tailored to continuous modeling and optimization." },
+      { code: "GE 103", title: "Purposive Communication", units: 3, sem: "Y1S2", cat: "GE", prereq: [], desc: "Written, oral, and multimodal communication for academic and civic contexts." },
+      { code: "GE 104", title: "Science, Technology and Society", units: 3, sem: "Y1S2", cat: "GE", prereq: [], desc: "Interactions between scientific advancement, technological systems, and society." },
+      { code: "PE 102", title: "Exercise-Based Fitness Activities", units: 2, sem: "Y1S2", cat: "PE", prereq: ["PE 101"], desc: "Structured exercise and physical fitness development." },
+      { code: "NT 102", title: "National Service Training Program 2", units: 3, sem: "Y1S2", cat: "NT", prereq: ["NT 101"], desc: "Applied community and civic service program (Part 2)." },
+
+      // Y2 S1
+      { code: "CS 201", title: "Data Structures and Algorithms", units: 3, sem: "Y2S1", cat: "CS", prereq: ["CS 102"], desc: "Fundamental data structures, algorithmic analysis, sorting, searching, and graph algorithms." },
+      { code: "AI 201", title: "Probability and Statistics for Intelligence", units: 3, sem: "Y2S1", cat: "AI", prereq: ["AI 102"], desc: "Probability axioms, random variables, sampling, estimation, hypothesis testing, and Bayesian reasoning for AI." },
+      { code: "AI 202", title: "Principles of Machine Learning", units: 3, sem: "Y2S1", cat: "AI", prereq: ["AI 101", "AI 102"], desc: "Supervised and unsupervised learning: regression, trees, ensembles, clustering; model evaluation; scikit-learn practice." },
+      { code: "CS 202", title: "Computer Organization and Architecture", units: 3, sem: "Y2S1", cat: "CS", prereq: ["CS 101"], desc: "Digital logic, processor architecture, memory hierarchy, and hardware-software interface." },
+      { code: "MT 211", title: "Multivariate Calculus", units: 3, sem: "Y2S1", cat: "MT", prereq: ["MT 112"], desc: "Partial derivatives, gradients, Jacobians, Hessians, and multiple integrals for optimization and ML." },
+      { code: "GE 105", title: "Ethics", units: 3, sem: "Y2S1", cat: "GE", prereq: ["GE 101"], desc: "Moral philosophy, ethical frameworks, and decision-making in personal and public life." },
+      { code: "PE 103", title: "Team and Individual Sports", units: 2, sem: "Y2S1", cat: "PE", prereq: ["PE 102"], desc: "Skill development and teamwork through individual and team sports." },
+
+      // Y2 S2
+      { code: "AI 203", title: "Deep Learning Fundamentals", units: 3, sem: "Y2S2", cat: "AI", prereq: ["AI 202"], desc: "Neural networks, backpropagation, CNNs and sequence models; training tricks; hands-on PyTorch laboratory." },
+      { code: "AI 204", title: "Data Engineering for AI", units: 3, sem: "Y2S2", cat: "AI", prereq: ["CS 201"], desc: "Data pipelines, SQL/NoSQL, feature stores, streaming ingestion, data quality and lineage for learning systems." },
+      { code: "AI 205", title: "Symbolic Logic and Knowledge Representation", units: 3, sem: "Y2S2", cat: "AI", prereq: ["MT 111"], desc: "Propositional and first-order logic, ontologies, inference engines, knowledge graphs, and neuro-symbolic methods." },
+      { code: "CS 203", title: "Database Systems", units: 3, sem: "Y2S2", cat: "CS", prereq: ["CS 201"], desc: "Relational modeling, SQL, indexing, transactions, and database management systems." },
+      { code: "CS 204", title: "Operating Systems and Concurrency", units: 3, sem: "Y2S2", cat: "CS", prereq: ["CS 202"], desc: "Processes, threads, scheduling, synchronization, memory management, and concurrent systems." },
+      { code: "GE 106", title: "Art Appreciation", units: 3, sem: "Y2S2", cat: "GE", prereq: [], desc: "Critical appreciation of visual, performing, and contemporary arts." },
+      { code: "PE 104", title: "Outdoor and Adventure Activities", units: 2, sem: "Y2S2", cat: "PE", prereq: ["PE 103"], desc: "Outdoor recreation, physical endurance, and adventure-based wellness." },
+
+      // Y3 S1
+      { code: "AI 301", title: "Natural Language Processing", units: 3, sem: "Y3S1", cat: "AI", prereq: ["AI 203"], desc: "Text processing, embeddings, sequence labeling, transformer architectures, and speech interfaces." },
+      { code: "AI 302", title: "Computer Vision", units: 3, sem: "Y3S1", cat: "AI", prereq: ["AI 203"], desc: "Image formation, convolutional networks, detection and segmentation, vision transformers, video understanding." },
+      { code: "AI 303", title: "Reinforcement Learning", units: 3, sem: "Y3S1", cat: "AI", prereq: ["AI 202"], desc: "Markov decision processes, dynamic programming, Q-learning, policy gradients, and applications to robotics." },
+      { code: "AI 304", title: "AI Systems Deployment and MLOps", units: 3, sem: "Y3S1", cat: "AI", prereq: ["AI 204"], desc: "Experiment tracking, CI/CD for models, containerized serving, drift monitoring, and responsible release." },
+      { code: "DS 301", title: "Big Data Analytics", units: 3, sem: "Y3S1", cat: "DS", prereq: ["AI 204"], desc: "Distributed data processing, batch and stream analytics, and visualization of large-scale data." },
+      { code: "MT 311", title: "Optimization Methods", units: 3, sem: "Y3S1", cat: "MT", prereq: ["MT 211"], desc: "Convex and numerical optimization techniques underpinning modern machine learning and control." },
+      { code: "GE 107", title: "The Contemporary World", units: 3, sem: "Y3S1", cat: "GE", prereq: [], desc: "Globalization, geopolitical dynamics, and contemporary global challenges." },
+
+      // Y3 S2
+      { code: "AI 305", title: "Large Language Models and Generative AI", units: 3, sem: "Y3S2", cat: "AI", prereq: ["AI 301"], desc: "Pretraining and fine-tuning, prompting, retrieval-augmented generation, agents, and evaluation of generative systems." },
+      { code: "AI 306", title: "Robotics and Embodied Intelligence", units: 3, sem: "Y3S2", cat: "AI", prereq: ["AI 303"], desc: "Kinematics, perception, motion planning, simulation and sim-to-real transfer, and robot learning." },
+      { code: "AI 307", title: "AI Ethics, Safety and Governance", units: 3, sem: "Y3S2", cat: "AI", prereq: ["AI 202"], desc: "Fairness and bias, privacy, model risk, regulation and audit, safety cases, and responsible deployment." },
+      { code: "AI 308", title: "Applied Intelligence Elective I", units: 3, sem: "Y3S2", cat: "AI", prereq: ["AI 203"], desc: "Rotating special topics, e.g. speech and audio intelligence, AI for healthcare, or time-series intelligence." },
+      { code: "CAP 301", title: "Capstone Project I", units: 3, sem: "Y3S2", cat: "CAP", prereq: ["AI 304"], desc: "Team-based proposal, requirements, design, and prototype of an applied intelligence system." },
+      { code: "GE 108", title: "Communication for the Professions", units: 3, sem: "Y3S2", cat: "GE", prereq: ["GE 103"], desc: "Professional, technical, and workplace communication skills." },
+
+      // Y4 S1
+      { code: "AI 401", title: "Trustworthy and Explainable AI", units: 3, sem: "Y4S1", cat: "AI", prereq: ["AI 305"], desc: "Interpretability, uncertainty quantification, robustness, alignment, and evaluation of trustworthy systems." },
+      { code: "AI 402", title: "Multi-Agent Systems", units: 3, sem: "Y4S1", cat: "AI", prereq: ["AI 306"], desc: "Game theory, mechanism design, multi-agent reinforcement learning, and coordination of intelligent agents." },
+      { code: "AI 403", title: "Applied Intelligence Elective II", units: 3, sem: "Y4S1", cat: "AI", prereq: ["AI 308"], desc: "Rotating special topics, e.g. AI for finance, edge AI, or neuro-symbolic AI." },
+      { code: "AI 404", title: "AI Product Management and Entrepreneurship", units: 3, sem: "Y4S1", cat: "AI", prereq: [], nonCoursePrereq: "Senior standing", desc: "Product lifecycle for AI systems, data strategy, unit economics, and venture building." },
+      { code: "CAP 401", title: "Capstone Project II", units: 3, sem: "Y4S1", cat: "CAP", prereq: ["CAP 301"], desc: "Implementation, evaluation, defense, and documentation of the capstone intelligent system." },
+      { code: "GE 109", title: "Great Works and Modern Thought", units: 3, sem: "Y4S1", cat: "GE", prereq: [], desc: "Seminar on influential intellectual works and modern critical thought." },
+
+      // Y4 S2
+      { code: "AI 405", title: "Internship and Practicum in Applied Intelligence", units: 6, sem: "Y4S2", cat: "AI", prereq: [], nonCoursePrereq: ">= 120 units earned", desc: "Supervised industry internship of at least 240 hours with a reflective portfolio and final report." },
+      { code: "AI 406", title: "Advanced Topics in Applied Intelligence", units: 3, sem: "Y4S2", cat: "AI", prereq: ["AI 401"], desc: "Rotating advanced topics: foundation models, world models, neuromorphic and embodied intelligence." },
+      { code: "AI 407", title: "Research Methods and Scientific Writing", units: 3, sem: "Y4S2", cat: "AI", prereq: ["GE 108"], desc: "Research design, literature review, experimental protocol, reproducibility, and technical writing." },
+      { code: "AI 408", title: "Applied Intelligence Elective III", units: 3, sem: "Y4S2", cat: "AI", prereq: ["AI 403"], desc: "Rotating special topics, e.g. multimodal AI, AI security, or quantum machine learning." }
+    ];
+
+    const COURSE_MAP = Object.fromEntries(COURSES.map(c => [c.code, c]));
+    const DEPENDENTS = Object.fromEntries(COURSES.map(c => [c.code, []]));
+    COURSES.forEach(c => c.prereq.forEach(p => { if (DEPENDENTS[p]) DEPENDENTS[p].push(c.code); }));
+
+    // Render Breakdown Table
+    const tbody = document.getElementById("breakdown-body");
+    CATEGORIES.forEach(cat => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="cat-dot" style="background:${cat.color}"></span>${cat.name}</td>
+        <td><strong>${cat.prefix}</strong></td>
+        <td>${cat.courses}</td>
+        <td>${cat.units}</td>
+        <td>${cat.pct.toFixed(1)}%</td>
+        <td><div class="bar-track"><div class="bar-fill" style="width:${cat.pct}%; background:${cat.color}"></div></div></td>
+      `;
+      tbody.appendChild(tr);
+    });
+    const totalRow = document.createElement("tr");
+    totalRow.className = "total-row";
+    totalRow.innerHTML = `<td>TOTAL</td><td>—</td><td>51</td><td>152</td><td>100.0%</td><td></td>`;
+    tbody.appendChild(totalRow);
+
+    // State
+    let activeYear = "all";
+    let activeCat = "all";
+    let searchQuery = "";
+    let selectedCode = "AI 203";
+
+    const gridEl = document.getElementById("semesters-grid");
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const sel = COURSE_MAP[selectedCode];
+      const prereqSet = new Set(sel ? sel.prereq : []);
+      const depSet = new Set(sel ? DEPENDENTS[sel.code] : []);
+
+      gridEl.innerHTML = "";
+      SEMESTERS.forEach(sem => {
+        if (activeYear !== "all" && String(sem.year) !== activeYear) return;
+        const semCourses = COURSES.filter(c => c.sem === sem.id);
+        const visibleCourses = semCourses.filter(c => {
+          const catOk = activeCat === "all" || c.cat === activeCat;
+          const searchOk = !q || c.code.toLowerCase().includes(q) || c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+          return catOk && searchOk;
+        });
+        if (visibleCourses.length === 0) return;
+
+        const col = document.createElement("div");
+        col.className = "sem-col";
+        col.innerHTML = `
+          <div class="sem-header">
+            <span class="sem-title">${sem.label}</span>
+            <span class="sem-units">${sem.units} units</span>
+          </div>
+          <div class="course-list"></div>
+        `;
+        const list = col.querySelector(".course-list");
+        visibleCourses.forEach(c => {
+          const card = document.createElement("div");
+          let cls = "course-card";
+          if (selectedCode) {
+            if (c.code === selectedCode) cls += " selected";
+            else if (prereqSet.has(c.code)) cls += " is-prereq";
+            else if (depSet.has(c.code)) cls += " is-dependent";
+          }
+          card.className = cls;
+          card.style.borderLeftColor = CAT_MAP[c.cat].color;
+          const prereqText = c.prereq.length ? `Prereq: ${c.prereq.join(", ")}` : (c.nonCoursePrereq ? `Prereq: ${c.nonCoursePrereq}` : "No prerequisites");
+          card.innerHTML = `
+            <div class="course-top">
+              <span class="course-code" style="color:${CAT_MAP[c.cat].color}">${c.code}</span>
+              <span class="course-u">${c.units}u</span>
+            </div>
+            <div class="course-name">${c.title}</div>
+            <div class="course-prereq-mini">${prereqText}</div>
+          `;
+          card.addEventListener("click", () => selectCourse(c.code));
+          list.appendChild(card);
+        });
+        gridEl.appendChild(col);
+      });
+
+      if (!gridEl.children.length) {
+        gridEl.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--muted);">No courses match the current filter and search query.</div>`;
+      }
+    }
+
+    function selectCourse(code) {
+      selectedCode = code;
+      const c = COURSE_MAP[code];
+      if (!c) return;
+      const cat = CAT_MAP[c.cat];
+      const sem = SEMESTERS.find(s => s.id === c.sem);
+
+      const badge = document.getElementById("ins-badge");
+      badge.textContent = `${c.cat} • ${cat.name}`;
+      badge.style.background = cat.color;
+
+      document.getElementById("ins-title").textContent = `${c.code}: ${c.title}`;
+      document.getElementById("ins-meta").textContent = `${sem.label} • ${c.units} Credit Units`;
+      document.getElementById("ins-desc").textContent = c.desc;
+
+      const prereqsEl = document.getElementById("ins-prereqs");
+      prereqsEl.innerHTML = "";
+      if (c.prereq.length === 0 && !c.nonCoursePrereq) {
+        prereqsEl.innerHTML = `<span class="chip static">None</span>`;
+      } else {
+        c.prereq.forEach(p => {
+          const btn = document.createElement("button");
+          btn.className = "chip";
+          btn.textContent = `${p}`;
+          btn.title = COURSE_MAP[p]?.title || p;
+          btn.addEventListener("click", () => selectCourse(p));
+          prereqsEl.appendChild(btn);
+        });
+        if (c.nonCoursePrereq) {
+          const span = document.createElement("span");
+          span.className = "chip static";
+          span.textContent = c.nonCoursePrereq;
+          prereqsEl.appendChild(span);
+        }
+      }
+
+      const depsEl = document.getElementById("ins-deps");
+      depsEl.innerHTML = "";
+      const deps = DEPENDENTS[c.code] || [];
+      if (deps.length === 0) {
+        depsEl.innerHTML = `<span class="chip static">Terminal / No direct dependents</span>`;
+      } else {
+        deps.forEach(d => {
+          const btn = document.createElement("button");
+          btn.className = "chip";
+          btn.textContent = `${d}`;
+          btn.title = COURSE_MAP[d]?.title || d;
+          btn.addEventListener("click", () => selectCourse(d));
+          depsEl.appendChild(btn);
+        });
+      }
+
+      renderGrid();
+    }
+
+    document.querySelectorAll("#year-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#year-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeYear = btn.dataset.year;
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll("#cat-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cat-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    document.getElementById("course-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    selectCourse(selectedCode);
+  </script>
+</body>
+</html>

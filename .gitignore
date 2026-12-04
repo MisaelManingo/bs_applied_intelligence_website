@@ -1,0 +1,3 @@
+# Read-only staged reference docs & temp caches
+sources/
+.lo_prof*/
